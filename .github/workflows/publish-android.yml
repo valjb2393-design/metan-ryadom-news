@@ -60,6 +60,8 @@ jobs:
             const stable = releases.filter(r => !r.draft && !r.prerelease && /^v\d+\.\d+\.\d+$/.test(r.tag_name));
             for (const r of stable) {
               if (!newer(version(tag),version(r.tag_name))) throw new Error('A newer or equal version already exists');
+              const previousCode = /^versionCode:\s*(\d+)\s*$/m.exec(r.body || '');
+              if (!previousCode || m.version_code <= Number(previousCode[1])) throw new Error('Android versionCode must increase');
             }
             let release = releases.find(r => r.tag_name === tag);
             if (!release) release = (await github.rest.repos.createRelease({...scope, tag_name:tag, target_commitish:'main', name:'Метан рядом — Android '+m.version, draft:true})).data;
