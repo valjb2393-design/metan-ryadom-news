@@ -1,4 +1,5 @@
 name: Publish Android download
+run-name: Publish Android ${{ inputs.upload_ref }}
 on:
   workflow_dispatch:
     inputs:
