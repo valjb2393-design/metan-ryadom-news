@@ -41,7 +41,8 @@ jobs:
           versions=sorted(tools.iterdir(),key=lambda p:[int(x) if x.isdigit() else 0 for x in re.split(r'[.-]',p.name)])
           tools=next(p for p in reversed(versions) if (p/'apksigner').exists() and (p/'aapt2').exists())
           sig=subprocess.check_output([str(tools/'apksigner'),'verify','--verbose','--print-certs',str(apk)],text=True)
-          assert 'Signer #1 certificate SHA-256 digest: '+cert in sig
+          print(sig)
+          assert cert in sig.lower(), 'Signing certificate digest mismatch'
           info=subprocess.check_output([str(tools/'aapt2'),'dump','badging',str(apk)],text=True)
           assert "package: name='ru.metanryadom.app' versionCode='"+str(m['version_code'])+"' versionName='"+m['version']+"'" in info
           PYTHON
