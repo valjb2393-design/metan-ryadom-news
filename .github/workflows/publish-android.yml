@@ -1,0 +1,74 @@
+name: Publish Android download
+on:
+  workflow_dispatch:
+    inputs:
+      upload_ref:
+        description: Temporary branch containing the verified APK and manifest
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: publish-android
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.upload_ref }}
+          path: package
+          persist-credentials: false
+      - name: Verify the Android package
+        shell: bash
+        run: |
+          python3 - <<'PYTHON'
+          import hashlib, json, os, re, subprocess
+          from pathlib import Path
+          root=Path('package/distribution')
+          apk=root/'metan-ryadom.apk'
+          m=json.loads((root/'release.json').read_text())
+          assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',m['version'])
+          assert type(m['version_code']) is int and m['version_code']>0
+          assert apk.stat().st_size==m['bytes']
+          assert hashlib.sha256(apk.read_bytes()).hexdigest()==m['sha256']
+          cert='84338eb8c0295b237451509c9c3174e5a4f0bd7272d9a697e088bb2c43c2c436'
+          assert m['signature_sha256']==cert
+          tools=Path(os.environ['ANDROID_HOME'])/'build-tools'
+          versions=sorted(tools.iterdir(),key=lambda p:[int(x) if x.isdigit() else 0 for x in re.split(r'[.-]',p.name)])
+          tools=next(p for p in reversed(versions) if (p/'apksigner').exists() and (p/'aapt2').exists())
+          sig=subprocess.check_output([str(tools/'apksigner'),'verify','--verbose','--print-certs',str(apk)],text=True)
+          assert 'Signer #1 certificate SHA-256 digest: '+cert in sig
+          info=subprocess.check_output([str(tools/'aapt2'),'dump','badging',str(apk)],text=True)
+          assert "package: name='ru.metanryadom.app' versionCode='"+str(m['version_code'])+"' versionName='"+m['version']+"'" in info
+          PYTHON
+      - name: Upload to a draft, verify and publish
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const m = JSON.parse(fs.readFileSync('package/distribution/release.json', 'utf8'));
+            const tag = 'v' + m.version;
+            const scope = {...context.repo};
+            const releases = await github.paginate(github.rest.repos.listReleases, scope);
+            const version = t => t.replace(/^v/, '').split('.').map(Number);
+            const newer = (a,b) => a.some((x,i) => x !== b[i] && a.slice(0,i).every((v,j) => v === b[j]) && x > b[i]);
+            const stable = releases.filter(r => !r.draft && !r.prerelease && /^v\d+\.\d+\.\d+$/.test(r.tag_name));
+            for (const r of stable) {
+              if (!newer(version(tag),version(r.tag_name))) throw new Error('A newer or equal version already exists');
+            }
+            let release = releases.find(r => r.tag_name === tag);
+            if (!release) release = (await github.rest.repos.createRelease({...scope, tag_name:tag, target_commitish:'main', name:'Метан рядом — Android '+m.version, draft:true})).data;
+            if (!release.draft || release.assets.length) throw new Error('Inspect the existing release; assets are never overwritten');
+            const data = fs.readFileSync('package/distribution/metan-ryadom.apk');
+            const asset = (await github.rest.repos.uploadReleaseAsset({...scope, release_id:release.id, name:'metan-ryadom.apk', data, headers:{'content-type':'application/vnd.android.package-archive','content-length':data.length}})).data;
+            const check = (await github.rest.repos.getReleaseAsset({...scope, asset_id:asset.id})).data;
+            if (check.name !== 'metan-ryadom.apk' || check.size !== m.bytes || check.state !== 'uploaded' || check.digest !== 'sha256:'+m.sha256) throw new Error('Uploaded asset verification failed');
+            const link = 'https://github.com/'+scope.owner+'/'+scope.repo+'/releases/latest/download/metan-ryadom.apk';
+            const body = 'Метан рядом для Android — версия '+m.version+' ('+m.version_code+').\n\nПостоянная ссылка: '+link+'\n\nAndroid 7.0 и новее. Подпись сохранена для обновления поверх предыдущей версии.\n\nSHA-256: '+m.sha256+'\nversionCode: '+m.version_code+'\n\nПравообладатель: Club CNG. Канал: https://t.me/metanutye_cng';
+            await github.rest.repos.updateRelease({...scope,release_id:release.id,draft:false,prerelease:false,make_latest:'true',name:'Метан рядом — Android '+m.version,body});
+            const latest = (await github.rest.repos.getLatestRelease(scope)).data;
+            if (latest.tag_name !== tag || latest.draft || !latest.assets.some(a => a.name === 'metan-ryadom.apk' && a.digest === 'sha256:'+m.sha256)) throw new Error('Latest release verification failed');
+            core.summary.addHeading('Android download published').addLink('Постоянная ссылка',link).addRaw('\nSHA-256: '+m.sha256).write();
