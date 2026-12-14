@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 2026121402,
-  "published_at": "2026-12-14T07:47:52.725Z",
+  "revision": 2026121403,
+  "published_at": "2026-12-14T07:52:06.413Z",
   "items": [
     {
       "id": "gmt-4948-sestroretsk-bkpg-20261214",
@@ -11,19 +11,24 @@
       "published_at": "2026-12-13T13:02:00Z",
       "event_start": "2026-12-14T10:00:00+03:00",
       "event_end": "2026-12-14T14:00:00+03:00",
-      "station_ids": [],
+      "station_ids": [
+        "nwfo-78-metaninfo-416"
+      ],
       "region": "Санкт-Петербург",
       "locality": "Сестрорецк",
-      "address": "Сестрорецк, точный адрес БКПГ требует сверки",
+      "address": "Санкт-Петербург, Сестрорецк, Приморское шоссе, 264А",
       "operator": "ООО «Газпром газомоторное топливо»",
       "sources": [
         {
           "label": "Оператор «Газпром газомоторное топливо» — объявление о работах 13.12.2026",
           "url": "https://t.me/Pro_AGNKS/4948"
+        },
+        {
+          "label": "Официальная карта сети «Газпром» — подтверждение наименования и адреса станции (сверка 09.12.2026)",
+          "url": "https://gazprom-agnks.ru/locator/sankt-peterburg-i-leningradskaya-oblast/bkpg-sestroreck-pos-327968"
         }
       ],
-      "verification": "operator_announcement",
-      "identity_note": "Станция названа оператором, однако точный действующий ID каталога не подтверждён: станцию не связываем с карточкой автоматически."
+      "verification": "operator_announcement"
     },
     {
       "id": "gmt-4948-sestroretsk-bkpg-20261217",
@@ -33,19 +38,24 @@
       "published_at": "2026-12-13T13:02:00Z",
       "event_start": "2026-12-17T10:00:00+03:00",
       "event_end": "2026-12-17T14:00:00+03:00",
-      "station_ids": [],
+      "station_ids": [
+        "nwfo-78-metaninfo-416"
+      ],
       "region": "Санкт-Петербург",
       "locality": "Сестрорецк",
-      "address": "Сестрорецк, точный адрес БКПГ требует сверки",
+      "address": "Санкт-Петербург, Сестрорецк, Приморское шоссе, 264А",
       "operator": "ООО «Газпром газомоторное топливо»",
       "sources": [
         {
           "label": "Оператор «Газпром газомоторное топливо» — объявление о работах 13.12.2026",
           "url": "https://t.me/Pro_AGNKS/4948"
+        },
+        {
+          "label": "Официальная карта сети «Газпром» — подтверждение наименования и адреса станции (сверка 09.12.2026)",
+          "url": "https://gazprom-agnks.ru/locator/sankt-peterburg-i-leningradskaya-oblast/bkpg-sestroreck-pos-327968"
         }
       ],
-      "verification": "operator_announcement",
-      "identity_note": "Станция названа оператором, однако точный действующий ID каталога не подтверждён: станцию не связываем с карточкой автоматически."
+      "verification": "operator_announcement"
     },
     {
       "id": "gmt-4948-kanevskaya1-20261215",
@@ -55,19 +65,24 @@
       "published_at": "2026-12-13T13:02:00Z",
       "event_start": "2026-12-15T09:00:00+03:00",
       "event_end": "2026-12-15T16:00:00+03:00",
-      "station_ids": [],
+      "station_ids": [
+        "sfo-23-metaninfo-235"
+      ],
       "region": "Краснодарский край",
       "locality": "Каневская",
-      "address": "станица Каневская, ул. Горького, 266 (по справочнику; соответствие номера нуждается в проверке)",
+      "address": "станица Каневская, ул. Горького, 266",
       "operator": "ООО «Газпром газомоторное топливо»",
       "sources": [
         {
           "label": "Оператор «Газпром газомоторное топливо» — объявление о работах 13.12.2026",
           "url": "https://t.me/Pro_AGNKS/4948"
+        },
+        {
+          "label": "Официальная карта сети «Газпром» — подтверждение наименования и адреса станции (сверка 09.12.2026)",
+          "url": "https://gazprom-agnks.ru/locator/krasnodarskiy-kray/agnks-1-g-kanevskaya"
         }
       ],
-      "verification": "operator_announcement",
-      "identity_note": "Станция названа оператором, однако точный действующий ID каталога не подтверждён: станцию не связываем с карточкой автоматически."
+      "verification": "operator_announcement"
     },
     {
       "id": "gmt-4948-staryoskol1-20261215",
@@ -77,19 +92,24 @@
       "published_at": "2026-12-13T13:02:00Z",
       "event_start": "2026-12-15T10:00:00+03:00",
       "event_end": "2026-12-15T14:00:00+03:00",
-      "station_ids": [],
+      "station_ids": [
+        "cfo-31-metaninfo-423"
+      ],
       "region": "Белгородская область",
       "locality": "Старый Оскол",
-      "address": "Старый Оскол, точный адрес АГНКС-1 требует сверки",
+      "address": "Старый Оскол, ул. Южная объездная дорога, 5",
       "operator": "ООО «Газпром газомоторное топливо»",
       "sources": [
         {
           "label": "Оператор «Газпром газомоторное топливо» — объявление о работах 13.12.2026",
           "url": "https://t.me/Pro_AGNKS/4948"
+        },
+        {
+          "label": "Официальная карта сети «Газпром» — подтверждение наименования и адреса станции (сверка 09.12.2026)",
+          "url": "https://gazprom-agnks.ru/locator/belgorodskaya-oblast/agnks-1-g-staryy-oskol"
         }
       ],
-      "verification": "operator_announcement",
-      "identity_note": "Станция названа оператором, однако точный действующий ID каталога не подтверждён: станцию не связываем с карточкой автоматически."
+      "verification": "operator_announcement"
     },
     {
       "id": "gmt-4948-belgorod2-20261215",
@@ -122,19 +142,24 @@
       "published_at": "2026-12-13T13:02:00Z",
       "event_start": "2026-12-15T10:00:00+03:00",
       "event_end": "2026-12-15T14:00:00+03:00",
-      "station_ids": [],
+      "station_ids": [
+        "cfo-tula-novomoskovsk-uzlovskoe-6"
+      ],
       "region": "Тульская область",
       "locality": "Новомосковск",
-      "address": "Новомосковск, Узловское шоссе, 6 (требуется подтверждение номера)",
+      "address": "Тульская область, Новомосковск, Узловское шоссе, 6",
       "operator": "ООО «Газпром газомоторное топливо»",
       "sources": [
         {
           "label": "Оператор «Газпром газомоторное топливо» — объявление о работах 13.12.2026",
           "url": "https://t.me/Pro_AGNKS/4948"
+        },
+        {
+          "label": "Официальная карта сети «Газпром» — подтверждение наименования и адреса станции (сверка 09.12.2026)",
+          "url": "https://gazprom-agnks.ru/locator/tulskaya-oblast/agnks-1-g-novomoskovsk"
         }
       ],
-      "verification": "operator_announcement",
-      "identity_note": "Станция названа оператором, однако точный действующий ID каталога не подтверждён: станцию не связываем с карточкой автоматически."
+      "verification": "operator_announcement"
     },
     {
       "id": "gmt-4948-syktyvkar2-20261215",
@@ -144,19 +169,24 @@
       "published_at": "2026-12-13T13:02:00Z",
       "event_start": "2026-12-15T09:00:00+03:00",
       "event_end": "2026-12-15T18:00:00+03:00",
-      "station_ids": [],
+      "station_ids": [
+        "nwfo-11-607"
+      ],
       "region": "Республика Коми",
       "locality": "Сыктывкар",
-      "address": "Сыктывкар, точный адрес АГНКС-2 требует сверки",
+      "address": "Сыктывкар, ул. Колхозная, 145",
       "operator": "ООО «Газпром газомоторное топливо»",
       "sources": [
         {
           "label": "Оператор «Газпром газомоторное топливо» — объявление о работах 13.12.2026",
           "url": "https://t.me/Pro_AGNKS/4948"
+        },
+        {
+          "label": "Официальная карта сети «Газпром» — подтверждение наименования и адреса станции (сверка 09.12.2026)",
+          "url": "https://gazprom-agnks.ru/locator/respublika-komi/agnks-2-g-syktyvkar"
         }
       ],
-      "verification": "operator_announcement",
-      "identity_note": "Станция названа оператором, однако точный действующий ID каталога не подтверждён: станцию не связываем с карточкой автоматически."
+      "verification": "operator_announcement"
     },
     {
       "id": "gmt-4948-vladimir1-20261215",
@@ -166,7 +196,9 @@
       "published_at": "2026-12-13T13:02:00Z",
       "event_start": "2026-12-15T10:00:00+03:00",
       "event_end": "2026-12-15T14:00:00+03:00",
-      "station_ids": [],
+      "station_ids": [
+        "cfo-vladimir-rastopchina4"
+      ],
       "region": "Владимирская область",
       "locality": "Владимир",
       "address": "Владимир, ул. Растопчина, 4",
@@ -175,10 +207,13 @@
         {
           "label": "Оператор «Газпром газомоторное топливо» — объявление о работах 13.12.2026",
           "url": "https://t.me/Pro_AGNKS/4948"
+        },
+        {
+          "label": "Официальная карта сети «Газпром» — подтверждение наименования и адреса станции (сверка 09.12.2026)",
+          "url": "https://gazprom-agnks.ru/locator/vladimirskaya-oblast/agnks-1-g-vladimir"
         }
       ],
-      "verification": "operator_announcement",
-      "identity_note": "Станция названа оператором, однако точный действующий ID каталога не подтверждён: станцию не связываем с карточкой автоматически."
+      "verification": "operator_announcement"
     },
     {
       "id": "gmt-4948-vladimir1-20261218",
@@ -188,7 +223,9 @@
       "published_at": "2026-12-13T13:02:00Z",
       "event_start": "2026-12-18T10:00:00+03:00",
       "event_end": "2026-12-18T14:00:00+03:00",
-      "station_ids": [],
+      "station_ids": [
+        "cfo-vladimir-rastopchina4"
+      ],
       "region": "Владимирская область",
       "locality": "Владимир",
       "address": "Владимир, ул. Растопчина, 4",
@@ -197,10 +234,13 @@
         {
           "label": "Оператор «Газпром газомоторное топливо» — объявление о работах 13.12.2026",
           "url": "https://t.me/Pro_AGNKS/4948"
+        },
+        {
+          "label": "Официальная карта сети «Газпром» — подтверждение наименования и адреса станции (сверка 09.12.2026)",
+          "url": "https://gazprom-agnks.ru/locator/vladimirskaya-oblast/agnks-1-g-vladimir"
         }
       ],
-      "verification": "operator_announcement",
-      "identity_note": "Станция названа оператором, однако точный действующий ID каталога не подтверждён: станцию не связываем с карточкой автоматически."
+      "verification": "operator_announcement"
     },
     {
       "id": "gmt-4948-essentuki1-20261216",
@@ -210,7 +250,9 @@
       "published_at": "2026-12-13T13:02:00Z",
       "event_start": "2026-12-16T08:00:00+03:00",
       "event_end": "2026-12-16T17:00:00+03:00",
-      "station_ids": [],
+      "station_ids": [
+        "ncfo-26-metaninfo-212"
+      ],
       "region": "Ставропольский край",
       "locality": "Ессентуки",
       "address": "Ессентуки, Боргустанское шоссе, 47",
@@ -219,10 +261,13 @@
         {
           "label": "Оператор «Газпром газомоторное топливо» — объявление о работах 13.12.2026",
           "url": "https://t.me/Pro_AGNKS/4948"
+        },
+        {
+          "label": "Официальная карта сети «Газпром» — подтверждение наименования и адреса станции (сверка 09.12.2026)",
+          "url": "https://gazprom-agnks.ru/locator/stavropolskiy-kray/agnks-1-g-essentuki"
         }
       ],
-      "verification": "operator_announcement",
-      "identity_note": "Станция названа оператором, однако точный действующий ID каталога не подтверждён: станцию не связываем с карточкой автоматически."
+      "verification": "operator_announcement"
     },
     {
       "id": "gmt-4948-ulyanovsk1-20261217",
@@ -232,19 +277,24 @@
       "published_at": "2026-12-13T13:02:00Z",
       "event_start": "2026-12-17T09:00:00+03:00",
       "event_end": "2026-12-17T16:00:00+03:00",
-      "station_ids": [],
+      "station_ids": [
+        "pfo-73-metaninfo-454"
+      ],
       "region": "Ульяновская область",
       "locality": "Ульяновск",
-      "address": "Ульяновск, п. Белый Ключ, ул. Ключевая, 4",
+      "address": "Ульяновск, п.Белый ключ,ул.Ключевая, 4",
       "operator": "ООО «Газпром газомоторное топливо»",
       "sources": [
         {
           "label": "Оператор «Газпром газомоторное топливо» — объявление о работах 13.12.2026",
           "url": "https://t.me/Pro_AGNKS/4948"
+        },
+        {
+          "label": "Официальная карта сети «Газпром» — подтверждение наименования и адреса станции (сверка 09.12.2026)",
+          "url": "https://gazprom-agnks.ru/locator/ulyanovskaya-oblast/agnks-1-g-ulyanovsk"
         }
       ],
-      "verification": "operator_announcement",
-      "identity_note": "Станция названа оператором, однако точный действующий ID каталога не подтверждён: станцию не связываем с карточкой автоматически."
+      "verification": "operator_announcement"
     },
     {
       "id": "gmt-4948-morozovsk1-20261214-18",
@@ -256,19 +306,24 @@
       "event_end": "2026-12-18T17:00:00+03:00",
       "daily_start": "08:00",
       "daily_end": "17:00",
-      "station_ids": [],
+      "station_ids": [
+        "sfo-61-metaninfo-730"
+      ],
       "region": "Ростовская область",
       "locality": "Морозовск",
-      "address": "Морозовск, точный адрес АГНКС-1 требует проверки",
+      "address": "Морозовский район, г. Морозовск, ул. Макаренко, д. 62 а",
       "operator": "ООО «Газпром газомоторное топливо»",
       "sources": [
         {
           "label": "Оператор «Газпром газомоторное топливо» — объявление о работах 13.12.2026",
           "url": "https://t.me/Pro_AGNKS/4948"
+        },
+        {
+          "label": "Официальная карта сети «Газпром» — подтверждение наименования и адреса станции (сверка 09.12.2026)",
+          "url": "https://gazprom-agnks.ru/locator/rostovskaya-oblast/agnks-1-g-morozovsk"
         }
       ],
-      "verification": "operator_announcement",
-      "identity_note": "Точный ID станции и адрес из официального объявления не установлены; не привязываем по приблизительному совпадению."
+      "verification": "operator_announcement"
     },
     {
       "id": "gmt-4948-kamyshin1-20261214-20",
