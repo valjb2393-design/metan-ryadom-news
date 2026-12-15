@@ -36,18 +36,18 @@
         "label": "Городской ночной; базовый/первый диапазон"
       },
       "rural": {
-        "value": 8.46,
+        "value": 8.28,
         "date": "2026-10-01",
         "validUntil": "2026-12-31",
-        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/moskva.html",
-        "label": "Сельский одноставочный; базовый/первый диапазон"
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-moskva-mo-2026/",
+        "label": "Сельская общая категория, строка 8.1 ДПР-ТР-407/25"
       },
       "ruralNight": {
-        "value": 3.77,
+        "value": 4.51,
         "date": "2026-10-01",
         "validUntil": "2026-12-31",
-        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/moskva.html",
-        "label": "Сельский ночной; базовый/первый диапазон"
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-moskva-mo-2026/",
+        "label": "Сельская общая категория, ночной двухзонный, строка 8.2 ДПР-ТР-407/25"
       }
     },
     "Московская область": {
@@ -232,6 +232,13 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 6.52,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Городской одноставочный; первый диапазон (или соцнорма); сводка Рукабель, региональный акт, строка 1.1"
       }
     },
     "Липецкая область": {
@@ -312,6 +319,20 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 6.73,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Городской одноставочный; первый диапазон (или соцнорма); сводка Рукабель, 439 от 30.12.2025"
+      },
+      "rural": {
+        "value": 4.71,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Сельский одноставочный; первый диапазон (или соцнорма); сводка Рукабель, 439 от 30.12.2025"
       }
     },
     "Тамбовская область": {
@@ -372,6 +393,13 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 7.6,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://tula.tns-e.ru/calculations/tariffs/tariff-table/",
+        "label": "Городской одноставочный, I диапазон; индексированная таблица официального энергосбыта (прямое открытие недоступно)"
       }
     },
     "Ярославская область": {
@@ -392,6 +420,13 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 6.3,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://yar.tns-e.ru/calculations/tariffs/tariff-table/",
+        "label": "Городской одноставочный, I диапазон; индексированная таблица официального энергосбыта (прямое открытие недоступно)"
       }
     },
     "Республика Карелия": {
@@ -412,6 +447,13 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 6.1,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://karelia.tns-e.ru/calculations/tariffs/tariff-table/",
+        "label": "Городской одноставочный, I диапазон; индексированная таблица официального энергосбыта (прямое открытие недоступно)"
       }
     },
     "Республика Коми": {
@@ -710,6 +752,20 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 8.31,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Городской одноставочный; первый диапазон (или соцнорма); сводка Рукабель, 18/2025-э от 17.12.2025"
+      },
+      "rural": {
+        "value": 5.83,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Сельский одноставочный; первый диапазон (или соцнорма); сводка Рукабель, 18/2025-э от 17.12.2025"
       }
     },
     "Астраханская область": {
@@ -770,6 +826,20 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 6.66,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Городской одноставочный; первый диапазон (или соцнорма); сводка Рукабель, региональный акт, строки 1.1 и 5.1–8.1"
+      },
+      "rural": {
+        "value": 4.67,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Сельский одноставочный; первый диапазон (или соцнорма); сводка Рукабель, региональный акт, строки 1.1 и 5.1–8.1"
       }
     },
     "Севастополь": {
@@ -1052,6 +1122,20 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 6.8,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Городской одноставочный; первый диапазон (или соцнорма); сводка Рукабель, 43/2 от 30.12.2025"
+      },
+      "rural": {
+        "value": 4.76,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Сельский одноставочный; первый диапазон (или соцнорма); сводка Рукабель, 43/2 от 30.12.2025"
       }
     },
     "Чувашская Республика — Чувашия": {
@@ -1152,6 +1236,20 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 5.19,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Городской одноставочный; первый диапазон (или соцнорма); сводка Рукабель, региональный акт, строки 1.1 и 5.1–8.1"
+      },
+      "rural": {
+        "value": 3.63,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Сельский одноставочный; первый диапазон (или соцнорма); сводка Рукабель, региональный акт, строки 1.1 и 5.1–8.1"
       }
     },
     "Пензенская область": {
@@ -1408,6 +1506,20 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 5.38,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Городской одноставочный; первый диапазон (или соцнорма); сводка Рукабель, 96/1 от 30.12.2025"
+      },
+      "rural": {
+        "value": 3.77,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Сельский одноставочный; первый диапазон (или соцнорма); сводка Рукабель, 96/1 от 30.12.2025"
       }
     },
     "Республика Алтай": {
@@ -1490,6 +1602,20 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 4.77,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Городской одноставочный; первый диапазон (или соцнорма); сводка Рукабель, 82-э от 26.12.2025; основной поставщик; в пределах соцнормы"
+      },
+      "rural": {
+        "value": 3.34,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Сельский одноставочный; первый диапазон (или соцнорма); сводка Рукабель, 82-э от 26.12.2025; основной поставщик; в пределах соцнормы"
       }
     },
     "Иркутская область": {
@@ -1504,6 +1630,34 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 2.1,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://sbyt.irkutskenergo.ru/for-population/tariffs-and-consumption-standards/tariffs/",
+        "label": "Городской одноставочный; I диапазон, официальный энергосбыт"
+      },
+      "night": {
+        "value": 1.397,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://sbyt.irkutskenergo.ru/for-population/tariffs-and-consumption-standards/tariffs/",
+        "label": "Городской ночной двухзонный; I диапазон, официальный энергосбыт"
+      },
+      "rural": {
+        "value": 1.47,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://sbyt.irkutskenergo.ru/for-population/tariffs-and-consumption-standards/tariffs/",
+        "label": "Сельский одноставочный; I диапазон, официальный энергосбыт"
+      },
+      "ruralNight": {
+        "value": 0.978,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://sbyt.irkutskenergo.ru/for-population/tariffs-and-consumption-standards/tariffs/",
+        "label": "Сельский ночной двухзонный; I диапазон, официальный энергосбыт"
       }
     },
     "Кемеровская область — Кузбасс": {
@@ -1524,6 +1678,20 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 5.97,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Городской одноставочный; первый диапазон (или соцнорма); сводка Рукабель, 920 от 30.12.2025"
+      },
+      "rural": {
+        "value": 4.18,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Сельский одноставочный; первый диапазон (или соцнорма); сводка Рукабель, 920 от 30.12.2025"
       }
     },
     "Новосибирская область": {
@@ -1688,6 +1856,20 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 6.46,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Городской одноставочный; первый диапазон (или соцнорма); сводка Рукабель, 66/5 от 24.12.2025"
+      },
+      "rural": {
+        "value": 4.52,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.rucabel.ru/klientam/articles/tarify-na-elektroenergiyu-2026-regiony/",
+        "label": "Сельский одноставочный; первый диапазон (или соцнорма); сводка Рукабель, 66/5 от 24.12.2025"
       }
     },
     "Хабаровский край": {
