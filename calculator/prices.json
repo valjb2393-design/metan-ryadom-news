@@ -520,6 +520,34 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 7.44,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/leningrad-obl.html",
+        "label": "Городской одноставочный; первый диапазон, справочник Элек.ру"
+      },
+      "night": {
+        "value": 4.46,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/leningrad-obl.html",
+        "label": "Городской ночной (двухзонный); первый диапазон, справочник Элек.ру"
+      },
+      "rural": {
+        "value": 5.54,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/leningrad-obl.html",
+        "label": "Сельский одноставочный; первый диапазон, справочник Элек.ру"
+      },
+      "ruralNight": {
+        "value": 3.32,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/leningrad-obl.html",
+        "label": "Сельский ночной (двухзонный); первый диапазон, справочник Элек.ру"
       }
     },
     "Мурманская область": {
@@ -588,6 +616,20 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 7.88,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/st-peterburg.html",
+        "label": "Городской одноставочный; первый диапазон, справочник Элек.ру"
+      },
+      "night": {
+        "value": 4.92,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/st-peterburg.html",
+        "label": "Городской ночной (двухзонный); первый диапазон, справочник Элек.ру"
       }
     },
     "Республика Адыгея": {
@@ -962,6 +1004,34 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 6.47,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/tatarstan-resp.html",
+        "label": "Городской одноставочный; первый диапазон, справочник Элек.ру"
+      },
+      "night": {
+        "value": 4.53,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/tatarstan-resp.html",
+        "label": "Городской ночной (двухзонный); первый диапазон, справочник Элек.ру"
+      },
+      "rural": {
+        "value": 4.85,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/tatarstan-resp.html",
+        "label": "Сельский одноставочный; первый диапазон, справочник Элек.ру"
+      },
+      "ruralNight": {
+        "value": 3.4,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/tatarstan-resp.html",
+        "label": "Сельский ночной (двухзонный); первый диапазон, справочник Элек.ру"
       }
     },
     "Удмуртская Республика": {
@@ -1122,6 +1192,34 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 6.95,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/samara-obl.html",
+        "label": "Городской одноставочный; первый диапазон, справочник Элек.ру"
+      },
+      "night": {
+        "value": 4.17,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/samara-obl.html",
+        "label": "Городской ночной (двухзонный); первый диапазон, справочник Элек.ру"
+      },
+      "rural": {
+        "value": 4.87,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/samara-obl.html",
+        "label": "Сельский одноставочный; первый диапазон, справочник Элек.ру"
+      },
+      "ruralNight": {
+        "value": 2.92,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/samara-obl.html",
+        "label": "Сельский ночной (двухзонный); первый диапазон, справочник Элек.ру"
       }
     },
     "Саратовская область": {
@@ -1202,6 +1300,34 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 7.15,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/sverdlovsk-obl.html",
+        "label": "Городской одноставочный; первый диапазон, справочник Элек.ру"
+      },
+      "night": {
+        "value": 4.29,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/sverdlovsk-obl.html",
+        "label": "Городской ночной (двухзонный); первый диапазон, справочник Элек.ру"
+      },
+      "rural": {
+        "value": 5.01,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/sverdlovsk-obl.html",
+        "label": "Сельский одноставочный; первый диапазон, справочник Элек.ру"
+      },
+      "ruralNight": {
+        "value": 3,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/sverdlovsk-obl.html",
+        "label": "Сельский ночной (двухзонный); первый диапазон, справочник Элек.ру"
       }
     },
     "Ханты-Мансийский автономный округ — Югра": {
@@ -1418,6 +1544,34 @@
         "date": "2026-10-26",
         "source": "https://benzin-cena.ru/prices/",
         "label": "Региональная средняя, Росстат через БензинЦена"
+      },
+      "home": {
+        "value": 4.64,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/novosibirsk-obl.html",
+        "label": "Городской одноставочный; первый диапазон, справочник Элек.ру"
+      },
+      "night": {
+        "value": 2.79,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/novosibirsk-obl.html",
+        "label": "Городской ночной (двухзонный); первый диапазон, справочник Элек.ру"
+      },
+      "rural": {
+        "value": 3.71,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/novosibirsk-obl.html",
+        "label": "Сельский одноставочный; первый диапазон, справочник Элек.ру"
+      },
+      "ruralNight": {
+        "value": 2.23,
+        "date": "2026-10-01",
+        "validUntil": "2026-12-31",
+        "source": "https://www.elec.ru/library/rd/tarify-elektroenergiya-2026/novosibirsk-obl.html",
+        "label": "Сельский ночной (двухзонный); первый диапазон, справочник Элек.ру"
       }
     },
     "Омская область": {
