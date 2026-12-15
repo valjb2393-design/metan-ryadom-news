@@ -1,0 +1,2257 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101e2a"><title>МЕТАНУТЫЕ — калькулятор 2.0</title><script src="https://telegram.org/js/telegram-web-app.js"></script><style>
+*{box-sizing:border-box}body{margin:0;background:#0b141d;color:#edf5fb;font:16px/1.45 system-ui,-apple-system,sans-serif}main{max-width:760px;margin:auto;padding:18px 14px calc(35px + env(safe-area-inset-bottom))}header{padding:12px 0 18px}.brand{color:#50e5d2;font-size:12px;font-weight:800;letter-spacing:1.6px}h1{font-size:32px;line-height:1.1;margin:10px 0}h2{font-size:19px;margin:0 0 12px}p{margin:7px 0}section,details{background:#132330;border:1px solid #29404f;border-radius:16px;padding:15px;margin-bottom:12px}label{display:block;color:#c2d2de;font-size:13px;margin:0 0 5px}input,select,button,textarea{font:inherit;color:inherit}input:not([type=checkbox]),select,textarea{width:100%;min-width:0;border:1px solid #395366;border-radius:10px;background:#0d1a25;padding:10px;color:#edf5fb}input:focus,select:focus,button:focus-visible{outline:2px solid #50e5d2}input[type=range]{accent-color:#50e5d2;padding:0}a{color:#7ce8de;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wide{grid-column:1/-1}.small{color:#a6bacb;font-size:12px}.line{display:flex;justify-content:space-between;align-items:center;gap:8px}.badge{font-size:12px;color:#9ef4e5}.warn{background:#332b1c;color:#ffdc92;padding:10px;border-radius:9px;font-size:13px;margin-top:8px}.bar{height:12px;background:#253a48;border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;border-radius:9px}.result{padding:12px 0;border-bottom:1px solid #29404f}.result:last-child{border-bottom:0}.price{font-size:21px;font-weight:800;white-space:nowrap}.nums{display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;font-size:13px;color:#bed0dd}.buttons{display:flex;gap:8px;flex-wrap:wrap}button{flex:1;border:1px solid #395366;background:#1b3343;border-radius:10px;padding:11px;font-weight:700;cursor:pointer}button.primary{background:#50e5d2;color:#072c2b;border-color:#50e5d2}summary{cursor:pointer;font-weight:700}details[open] summary{margin-bottom:12px}.metric{font-size:25px;font-weight:800;color:#50e5d2}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.checks label{font-size:14px;display:flex;align-items:center;gap:7px}input[type=checkbox]{accent-color:#50e5d2;width:19px;height:19px}footer{text-align:center;color:#a6bacb;font-size:12px} [hidden]{display:none!important}#shareText{height:160px} .tag{padding:3px 8px;border-radius:20px;background:#204443;color:#a2f3e7;font-size:12px;display:inline-block} @media(max-width:350px){.grid,.checks{grid-template-columns:1fr}}
+</style></head><body><main><header><div class="brand">МЕТАНУТЫЕ | CNG CLUB</div><h1>Сколько стоит<br>ваш пробег?</h1><span class="tag">Калькулятор 2.0 · КПГ / бензин / электро</span><p class="small">Каталог Европы и России · 85 регионов · цены редактируются</p></header>
+<section><h2>1. Ваш метановый автомобиль</h2><div class="grid"><div><label for="cat">Класс</label><select id="cat"><option value="all">Все классы</option><option value="car">Легковые</option><option value="van">Малотоннажные</option></select></div><div><label for="origin">Происхождение</label><select id="origin"><option value="all">Все</option><option value="eu">Европа — серийные</option><option value="ru_factory">Россия — серийные</option><option value="ru_retro">Россия — ГБО</option><option value="custom">Своя модель</option></select></div><div class="wide"><label for="search">Поиск марки или модели</label><input id="search" type="search" placeholder="Например: Octavia, Largus, Daily"></div><div class="wide"><label for="model">Модель <span id="count" class="small"></span></label><select id="model"></select><p id="modelNote" class="small"></p><a id="modelSource" target="_blank" rel="noopener" class="small">Источник</a></div><div class="wide" id="customBox" hidden><label for="customName">Название автомобиля</label><input id="customName" placeholder="Мой автомобиль" maxlength="100"></div><div><label for="cons">Расход КПГ / 100 км</label><input id="cons" type="number" min="0" max="100" step="0.01" inputmode="decimal"></div><div><label for="unit">Единица расхода</label><select id="unit"><option value="kg">кг</option><option value="m3">м³</option></select></div><div><label for="density">Плотность КПГ, кг/м³</label><input id="density" type="number" min="0.1" max="2" step="0.01" value="0.70"></div><div><label for="backup">Доп. бензин, л/100 км</label><input id="backup" type="number" min="0" max="50" step="0.1" value="0"></div><div><label for="backupFuel">Марка доп. бензина</label><select id="backupFuel"><option value="95">АИ-95</option><option value="92">АИ-92</option></select></div><div><label for="retroCost">Стоимость установки ГБО, ₽</label><input id="retroCost" type="number" min="0" step="1000" placeholder="Необязательно"></div></div><div class="warn" id="modelWarn" hidden></div></section>
+<section><h2>2. Регион и цены</h2><div class="grid"><div class="wide"><label for="region">Регион</label><select id="region"></select><p id="dataNote" class="small"></p></div><div><label for="gas">КПГ, ₽/м³</label><input id="gas" type="number" min="0" step="0.01" inputmode="decimal"></div><div><label for="p95">АИ-95, ₽/л</label><input id="p95" type="number" min="0" step="0.01"></div><div><label for="p92">АИ-92, ₽/л</label><input id="p92" type="number" min="0" step="0.01"></div><div><label for="km">Пробег в год, км</label><input id="km" type="number" min="1" max="1000000" step="1" value="20000"></div><div><label for="years">Срок, лет</label><input id="years" type="number" min="0.1" max="50" step="0.1" value="5"></div><div><label for="home">Зарядка дома, ₽/кВт·ч</label><input id="home" type="number" min="0" step="0.01"></div><div><label for="public">Зарядка ЭЗС, ₽/кВт·ч</label><input id="public" type="number" min="0" step="0.01" value="20"></div><div><label for="share">Дома: <span id="shareLabel">0%</span> энергии</label><input id="share" type="range" min="0" max="100" step="5" value="0"></div></div><div class="buttons" id="tariffButtons" style="margin-top:10px"></div><p id="avg" class="small"></p><button id="article" style="margin-top:8px">Цены из статьи клуба (Москва / МО)</button></section>
+<section><h2>3. С чем сравниваем</h2><p class="small">Для коммерческого транспорта по умолчанию выбрана ГАЗель; сравнение с легковыми можно включить отдельно.</p><div class="checks"><label><input id="bTgi" type="checkbox">Golf VIII TGI</label><label><input id="bTsi" type="checkbox" checked>Golf VIII TSI</label><label><input id="bEtsi" type="checkbox" checked>Golf VIII eTSI</label><label><input id="bEv" type="checkbox" checked>VW ID.3</label><label><input id="bGaz" type="checkbox">ГАЗель NEXT</label></div><details style="margin:10px 0 0;padding:10px"><summary>Расход эталонов (можно менять)</summary><div class="grid"><div><label>Golf TGI, кг/100 км</label><input id="tgi" type="number" min="0" step="0.1" value="4.5"></div><div><label>Golf TSI, л/100 км</label><input id="tsi" type="number" min="0" step="0.1" value="7.5"></div><div><label>Golf eTSI, л/100 км</label><input id="etsi" type="number" min="0" step="0.1" value="6.1"></div><div><label>ID.3, кВт·ч/100 км с потерями</label><input id="ev" type="number" min="0" step="0.1" value="18.2"></div><div><label>ГАЗель NEXT, л АИ-92/100 км</label><input id="gazelle" type="number" min="0" step="0.1" value="15"></div><div><label>ГАЗель — вариант</label><select id="gazMode"><option value="15">Смешанный сценарий: 15 л</option><option value="12.1">Контрольный при 80 км/ч: 12,1 л</option><option value="9.8">Контрольный при 60 км/ч: 9,8 л</option><option value="manual">Ручной ввод</option></select></div></div><p class="small">ГАЗель NEXT, бортовая 3,5 т, бензин EvoTech 2.7 — условный эталон для 2026 г. 15 л — середина опубликованного диапазона 14–16 л, не измерение 2026 модельного года. Контрольные значения — данные дилера. <a href="https://www.avtogaz.ru/models/gazelle-next/gazelle-next-bort/3.5/specifications/">Характеристики</a> · <a href="https://www.yarkamp.ru/articles/stoimost-gazeli-raskhody-na-remont-toplivo-i-to.htm">Диапазон расхода</a>.</p></details><p id="classWarn" class="warn" hidden>Сравниваются разные классы транспорта: это сравнение цены километра, не равной грузовой или пассажирской работы.</p></section>
+<section><h2>4. Результат</h2><div class="metric" id="winner">—</div><p id="winnerNote" class="small"></p><div id="results"></div><p id="warn" class="warn" hidden></p></section><section><h2>5. Экономия выбранного CNG</h2><div id="savings"></div><p id="threshold" class="small"></p><p id="payback" class="small"></p></section><section><h2>Поделиться расчётом</h2><div class="buttons"><button id="shareBtn" class="primary">В Telegram</button><button id="copy">Копировать</button><button id="reset">Сброс</button></div><p id="status" class="small" role="status"></p><textarea id="shareText" readonly hidden></textarea></section>
+<details><summary>Методика и источники</summary><p class="small">Стоимость 100 км = расход КПГ (м³) × цена + дополнительный бензин × цена. кг делятся на плотность. Электро: оплачиваемый расход × средний тариф по доле энергии. Срок = годовой пробег × годы. Сравнивается только энергия; без налогов, ТО, амортизации и установки ГБО (кроме отдельно показанной простой окупаемости). Каталожные расходы и дорожные тесты не равноценны, реальные условия различаются. Нет подтверждённого расхода — поле пустое. Установка ГБО для указанной модели не гарантирует совместимость каждой модификации. Региональные цены перенесены из версии 1.0 (октябрь 2026); нет онлайн-обновления.</p><p class="small"><a href="https://www.gdebenz.org/tseny/metan">КПГ, статистика</a> · <a href="https://www.gdebenz.org/tseny/ai-95">АИ-95, статистика</a> · <a href="https://www.mfa.ru/index.php?Itemid=483&id=21&option=com_content&view=category">МТА</a> · <a href="https://www.greengear.de/vergleich-autos-mit-erdgas-cng/">Европейский каталог</a> · <a href="https://www.vega-autogas.ru/allmetan.html">Установки ГБО</a> · <a href="https://ev-database.org/car/1530/Volkswagen-ID3-Pure-Performance">ID.3</a> · <a href="https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/golf/viii/309963/">eTSI</a>.</p></details><footer><a href="https://t.me/metanutye_cng">МЕТАНУТЫЕ | CNG CLUB</a> · <a href="https://t.me/metanutye_forum">Форум</a><p>Под давлением. Без иллюзий.</p></footer></main><script>
+const CATALOG=[
+  {
+    "id": "m1",
+    "name": "Volkswagen Golf VIII 1.5 TGI DSG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 4.5,
+    "unit": "kg",
+    "source": "https://de.motor1.com/reviews/508888/vw-golf-8-tgi-test/",
+    "note": "Дорожный тест из исследования клуба.",
+    "fuel": "95"
+  },
+  {
+    "id": "m2",
+    "name": "Volkswagen Golf VIII Variant 1.5 TGI DSG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.6,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m3",
+    "name": "Volkswagen Golf VII 1.4 TGI МКПП",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.6,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m4",
+    "name": "Volkswagen Golf VII 1.4 TGI DSG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.5,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m5",
+    "name": "Volkswagen Golf VII Variant 1.4 TGI МКПП",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.6,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m6",
+    "name": "Volkswagen Golf VII Variant 1.4 TGI DSG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.5,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m7",
+    "name": "Volkswagen Golf VII 1.5 TGI DSG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.5,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m8",
+    "name": "Volkswagen Golf VII Variant 1.5 TGI DSG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.6,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m9",
+    "name": "Volkswagen Polo 1.0 TGI",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.4,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m10",
+    "name": "Volkswagen eco up! 1.0",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.1,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m11",
+    "name": "Audi A3 8V 1.4 g-tron МКПП",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.6,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m12",
+    "name": "Audi A3 8V 1.4 g-tron S tronic",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.5,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m13",
+    "name": "Audi A3 8V 1.5 g-tron",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.5,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m14",
+    "name": "Audi A3 8Y 30 g-tron",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 4.2,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m15",
+    "name": "Audi A4 Avant 2.0 g-tron МКПП",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 4.3,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m16",
+    "name": "Audi A4 Avant 2.0 g-tron S tronic",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 4.2,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m17",
+    "name": "Audi A4 Avant 40 g-tron",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 5.0,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m18",
+    "name": "Audi A5 Sportback 2.0 g-tron МКПП",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 4.2,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m19",
+    "name": "Audi A5 Sportback 2.0 g-tron S tronic",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 4.1,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m20",
+    "name": "Audi A5 Sportback 40 g-tron",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 4.8,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m21",
+    "name": "SEAT Mii Ecofuel",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.1,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m22",
+    "name": "SEAT Ibiza 1.0 TGI",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.5,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m23",
+    "name": "SEAT Arona 1.0 TGI",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.5,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m24",
+    "name": "SEAT Leon III 1.4 TGI МКПП",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.7,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m25",
+    "name": "SEAT Leon III 1.4 TGI DSG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.6,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m26",
+    "name": "SEAT Leon III 1.5 TGI DSG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.6,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m27",
+    "name": "SEAT Leon III ST 1.4 TGI DSG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.7,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m28",
+    "name": "SEAT Leon III ST 1.5 TGI DSG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.6,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m29",
+    "name": "SEAT Leon IV 1.5 TGI DSG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.7,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m30",
+    "name": "SEAT Leon IV Sportstourer 1.5 TGI DSG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.7,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m31",
+    "name": "Škoda Citigo 1.0 G-TEC",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.0,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m32",
+    "name": "Škoda Scala 1.0 G-TEC",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.5,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m33",
+    "name": "Škoda Kamiq 1.0 G-TEC",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.5,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m34",
+    "name": "Škoda Octavia III 1.4 G-TEC МКПП",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.7,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m35",
+    "name": "Škoda Octavia III 1.4 G-TEC DSG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.6,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m36",
+    "name": "Škoda Octavia Combi 1.5 G-TEC DSG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.5,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m37",
+    "name": "Fiat 500L 0.9 Natural Power",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.9,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m38",
+    "name": "Fiat Panda 0.9 Natural Power",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.6,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m39",
+    "name": "Fiat Punto 1.4 Natural Power",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 4.2,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m40",
+    "name": "Fiat Qubo 1.4 Natural Power",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 3.1,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m41",
+    "name": "Fiat Doblò 1.4 T-Jet Natural Power",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 4.9,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m42",
+    "name": "Mercedes-Benz B 200 c 7G-DCT",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 4.4,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m43",
+    "name": "Opel Astra K 1.4 CNG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 4.7,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m44",
+    "name": "Opel Astra K Sports Tourer 1.4 CNG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 4.8,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m45",
+    "name": "Opel Zafira Tourer 1.6 CNG Turbo",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 5.0,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m46",
+    "name": "Opel Combo Tour 1.4 CNG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 4.9,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m47",
+    "name": "Volkswagen Caddy IV 1.4 TGI пассажирский DSG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 4.7,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m48",
+    "name": "Volkswagen Caddy IV Maxi 1.4 TGI пассажирский DSG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 4.9,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m49",
+    "name": "Volkswagen Caddy V Maxi 1.5 TGI Kombi",
+    "cat": "car",
+    "origin": "eu",
+    "cons": 4.3,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m50",
+    "name": "Volkswagen Golf IV Variant BiFuel",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m51",
+    "name": "Volkswagen Passat B6/B7 1.4 TSI EcoFuel",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://elitegas.ru/cng-vehicles-europe/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m52",
+    "name": "Volkswagen Passat Variant 1.4 TSI EcoFuel",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://elitegas.ru/cng-vehicles-europe/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m53",
+    "name": "Volkswagen Touran 2.0 EcoFuel",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://elitegas.ru/cng-vehicles-europe/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m54",
+    "name": "Volkswagen Touran 1.4 TSI EcoFuel",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://elitegas.ru/cng-vehicles-europe/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m55",
+    "name": "Volkswagen Caddy III 2.0 EcoFuel пассажирский",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m56",
+    "name": "Volkswagen Caddy III Maxi 2.0 EcoFuel пассажирский",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m57",
+    "name": "Lancia Ypsilon EcoChic CNG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://fisikon.gr/en/natural-gas-cars/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m58",
+    "name": "Fiat Panda 1.2 Natural Power",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m59",
+    "name": "Fiat Multipla 1.6 Bipower",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://elitegas.ru/cng-vehicles-europe/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m60",
+    "name": "Fiat Grande Punto / Punto Evo Natural Power",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m61",
+    "name": "Opel Astra G Caravan 1.6 CNG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://elitegas.ru/cng-vehicles-europe/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m62",
+    "name": "Opel Zafira A/B 1.6 CNG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://elitegas.ru/cng-vehicles-europe/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m63",
+    "name": "Opel Combo 1.6 CNG пассажирский",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://elitegas.ru/cng-vehicles-europe/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m64",
+    "name": "Mercedes-Benz B 170/180 NGT",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://elitegas.ru/cng-vehicles-europe/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m65",
+    "name": "Mercedes-Benz E 200 NGT / Natural Gas Drive",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://elitegas.ru/cng-vehicles-europe/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m66",
+    "name": "Volvo S60 Bi-Fuel",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://elitegas.ru/cng-vehicles-europe/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m67",
+    "name": "Volvo S80 Bi-Fuel",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://elitegas.ru/cng-vehicles-europe/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m68",
+    "name": "Volvo V70 Bi-Fuel",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://elitegas.ru/cng-vehicles-europe/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m69",
+    "name": "Volvo V60 Bi-Fuel",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://elitegas.ru/cng-vehicles-europe/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m70",
+    "name": "Ford Focus CNG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m71",
+    "name": "Ford C-Max CNG",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m72",
+    "name": "Citroën C3 GNV",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m73",
+    "name": "Citroën Berlingo Multispace GNV",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m74",
+    "name": "Peugeot Partner GNV пассажирский",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m75",
+    "name": "Renault Kangoo CNG пассажирский",
+    "cat": "car",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m76",
+    "name": "Volkswagen Caddy IV Cargo 1.4 TGI МКПП",
+    "cat": "van",
+    "origin": "eu",
+    "cons": 4.4,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m77",
+    "name": "Volkswagen Caddy IV Cargo 1.4 TGI DSG",
+    "cat": "van",
+    "origin": "eu",
+    "cons": 4.5,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m78",
+    "name": "Volkswagen Caddy IV Maxi Cargo 1.4 TGI DSG",
+    "cat": "van",
+    "origin": "eu",
+    "cons": 4.6,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m79",
+    "name": "Volkswagen Caddy V Cargo Maxi 1.5 TGI",
+    "cat": "van",
+    "origin": "eu",
+    "cons": 4.3,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m80",
+    "name": "Volkswagen eco load up!",
+    "cat": "van",
+    "origin": "eu",
+    "cons": 2.9,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m81",
+    "name": "Fiat Doblò Cargo 1.4 T-Jet Natural Power",
+    "cat": "van",
+    "origin": "eu",
+    "cons": 6.1,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m82",
+    "name": "Fiat Doblò Cargo Maxi 1.4 T-Jet Natural Power",
+    "cat": "van",
+    "origin": "eu",
+    "cons": 6.1,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m83",
+    "name": "Opel Combo Cargo 1.4 CNG Turbo",
+    "cat": "van",
+    "origin": "eu",
+    "cons": 5.0,
+    "unit": "kg",
+    "source": "https://www.greengear.de/vergleich-autos-mit-erdgas-cng/",
+    "note": "Каталожный расход, не независимый тест.",
+    "fuel": "95"
+  },
+  {
+    "id": "m84",
+    "name": "Volkswagen Caddy III Cargo 2.0 EcoFuel",
+    "cat": "van",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m85",
+    "name": "Volkswagen Caddy III Maxi Cargo 2.0 EcoFuel",
+    "cat": "van",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m86",
+    "name": "Volkswagen Transporter T5 2.0 BiFuel CNG",
+    "cat": "van",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m87",
+    "name": "Fiat Panda Van Natural Power",
+    "cat": "van",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m88",
+    "name": "Fiat Fiorino Natural Power",
+    "cat": "van",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m89",
+    "name": "Fiat Ducato 3.0 Natural Power",
+    "cat": "van",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m90",
+    "name": "Mercedes-Benz Sprinter NGT (до 3,5 т)",
+    "cat": "van",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m91",
+    "name": "Ford Transit 2.3 CNG",
+    "cat": "van",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m92",
+    "name": "Citroën Berlingo GNV фургон",
+    "cat": "van",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m93",
+    "name": "Peugeot Partner GNV фургон",
+    "cat": "van",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m94",
+    "name": "Renault Kangoo Rapid CNG",
+    "cat": "van",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m95",
+    "name": "Peugeot Boxer Bivalent",
+    "cat": "van",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m96",
+    "name": "Citroën Jumper CNG",
+    "cat": "van",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://en.wikipedia.org/wiki/List_of_natural_gas_vehicles",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m97",
+    "name": "IVECO Daily CNG (3,5 т)",
+    "cat": "van",
+    "origin": "eu",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.iveco.com/uk/Missions/alternative-fuels",
+    "note": "Присутствует в линейке IVECO; расход зависит от кузова и нагрузки.",
+    "fuel": "95"
+  },
+  {
+    "id": "m98",
+    "name": "LADA Vesta CNG",
+    "cat": "car",
+    "origin": "ru_factory",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://rostec.ru/media/news/avtovaz-obyavlyaet-o-nachale-proizvodstva-i-prodazh-bitoplivnoy-lada-granta-cng/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m99",
+    "name": "LADA Granta CNG",
+    "cat": "car",
+    "origin": "ru_factory",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://rostec.ru/media/news/avtovaz-obyavlyaet-o-nachale-proizvodstva-i-prodazh-bitoplivnoy-lada-granta-cng/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m100",
+    "name": "LADA Largus CNG универсал",
+    "cat": "car",
+    "origin": "ru_factory",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://rostec.ru/media/news/avtovaz-obyavlyaet-o-nachale-proizvodstva-i-prodazh-bitoplivnoy-lada-granta-cng/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m101",
+    "name": "LADA Largus CNG фургон",
+    "cat": "van",
+    "origin": "ru_factory",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://rostec.ru/media/news/avtovaz-obyavlyaet-o-nachale-proizvodstva-i-prodazh-bitoplivnoy-lada-granta-cng/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m102",
+    "name": "ГАЗель NEXT CNG (3,5 т)",
+    "cat": "van",
+    "origin": "ru_factory",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.avtogaz.ru/models/gazelle-next/gazelle-next-bort/specifications/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "92"
+  },
+  {
+    "id": "m103",
+    "name": "LADA Kalina 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m104",
+    "name": "LADA Vesta 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m105",
+    "name": "LADA Largus 1.6 универсал",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m106",
+    "name": "LADA Granta 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m107",
+    "name": "Hyundai i20 1.2",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m108",
+    "name": "Hyundai Creta 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m109",
+    "name": "Hyundai Solaris 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m110",
+    "name": "Hyundai Santa Fe 2.4",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m111",
+    "name": "Renault Duster 2.0",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m112",
+    "name": "Renault Logan 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m113",
+    "name": "Škoda Rapid 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m114",
+    "name": "Škoda Octavia 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m115",
+    "name": "Nissan Almera 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m116",
+    "name": "Nissan Tiida 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m117",
+    "name": "Volkswagen Polo 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m118",
+    "name": "Volkswagen Jetta 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m119",
+    "name": "Ford Fusion 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m120",
+    "name": "Mitsubishi Outlander 2.0",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m121",
+    "name": "Kia Soul 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m122",
+    "name": "Kia Ceed 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m123",
+    "name": "Jeep Compass 2.4",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m124",
+    "name": "Chevrolet Cobalt 1.5",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m125",
+    "name": "Chevrolet Aveo 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m126",
+    "name": "Datsun on-DO 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m127",
+    "name": "SsangYong Kyron 2.3",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m128",
+    "name": "Kia Rio III 1.4",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m129",
+    "name": "Kia Rio IV 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m130",
+    "name": "Kia K5 2.0",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m131",
+    "name": "Kia K5 2.5 GDI",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m132",
+    "name": "Kia Optima 2.0",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m133",
+    "name": "LADA Niva 1.7",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m134",
+    "name": "Lexus RX450h 3.5",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m135",
+    "name": "Mercedes-Benz ML350 3.7",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m136",
+    "name": "Mitsubishi Pajero 3.0",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m137",
+    "name": "Opel Antara 3.0",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m138",
+    "name": "Opel Astra J 1.4",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m139",
+    "name": "Renault Fluence 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m140",
+    "name": "Renault Sandero 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m141",
+    "name": "Renault Logan Stepway 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m142",
+    "name": "Toyota Camry XV55 2.5",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m143",
+    "name": "Toyota Camry XV70 2.0",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m144",
+    "name": "Toyota Corolla E180 1.6",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m145",
+    "name": "Toyota RAV4 IV 2.0",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m146",
+    "name": "Toyota RAV4 III 2.4",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m147",
+    "name": "Volvo S60 II 3.0",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m148",
+    "name": "Volvo XC60 I 3.0",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m149",
+    "name": "Hyundai Sonata 2023",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://elitegas.ru/category/gbo-projects/metan/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m150",
+    "name": "Toyota Camry XV40 2.4",
+    "cat": "car",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://elitegas.ru/category/gbo-projects/metan/",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m151",
+    "name": "ГАЗель Бизнес 2.7",
+    "cat": "van",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "92"
+  },
+  {
+    "id": "m152",
+    "name": "ГАЗель NEXT 2.7/3.0",
+    "cat": "van",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "92"
+  },
+  {
+    "id": "m153",
+    "name": "ГАЗель 27057 4×4",
+    "cat": "van",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "92"
+  },
+  {
+    "id": "m154",
+    "name": "ГАЗ Соболь 2752/27527",
+    "cat": "van",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "92"
+  },
+  {
+    "id": "m155",
+    "name": "УАЗ Профи 2.7",
+    "cat": "van",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "92"
+  },
+  {
+    "id": "m156",
+    "name": "УАЗ 390945/390995 Фермер",
+    "cat": "van",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "92"
+  },
+  {
+    "id": "m157",
+    "name": "УАЗ 374195 фургон",
+    "cat": "van",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "92"
+  },
+  {
+    "id": "m158",
+    "name": "УАЗ 3259 спецфургон",
+    "cat": "van",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "92"
+  },
+  {
+    "id": "m159",
+    "name": "LADA Largus 1.6 фургон",
+    "cat": "van",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m160",
+    "name": "Citroën Berlingo M59 1.4",
+    "cat": "van",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m161",
+    "name": "Fiat Doblò 1.4",
+    "cat": "van",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m162",
+    "name": "Mercedes-Benz Sprinter ЗМЗ-405",
+    "cat": "van",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m163",
+    "name": "Renault Kangoo II 1.6 фургон",
+    "cat": "van",
+    "origin": "ru_retro",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://gazunas.ru/ecogaz.html",
+    "note": "Расход не установлен; введите фактическое значение.",
+    "fuel": "95"
+  },
+  {
+    "id": "m164",
+    "name": "Другой автомобиль — ручной ввод",
+    "cat": "car",
+    "origin": "custom",
+    "cons": null,
+    "unit": "kg",
+    "source": "https://www.vega-autogas.ru/allmetan.html",
+    "note": "Введите собственные показатели; источник не нужен.",
+    "fuel": "95"
+  }
+], REGIONS=[
+  [
+    "Москва",
+    "75.20",
+    "34.33"
+  ],
+  [
+    "Московская область",
+    "80.02",
+    "32.93"
+  ],
+  [
+    "Белгородская область",
+    "72.44",
+    ""
+  ],
+  [
+    "Брянская область",
+    "77.48",
+    ""
+  ],
+  [
+    "Владимирская область",
+    "76.33",
+    "33.66"
+  ],
+  [
+    "Воронежская область",
+    "80.68",
+    "28.10"
+  ],
+  [
+    "Ивановская область",
+    "76.00",
+    ""
+  ],
+  [
+    "Калужская область",
+    "70.61",
+    "34.48"
+  ],
+  [
+    "Костромская область",
+    "77.32",
+    "34.56"
+  ],
+  [
+    "Курская область",
+    "81.10",
+    ""
+  ],
+  [
+    "Липецкая область",
+    "75.63",
+    "31.39"
+  ],
+  [
+    "Орловская область",
+    "71.57",
+    "28.78"
+  ],
+  [
+    "Рязанская область",
+    "79.80",
+    "31.57"
+  ],
+  [
+    "Смоленская область",
+    "78.11",
+    "34.24"
+  ],
+  [
+    "Тамбовская область",
+    "82.01",
+    "33.00"
+  ],
+  [
+    "Тверская область",
+    "70.06",
+    "33.67"
+  ],
+  [
+    "Тульская область",
+    "78.56",
+    "32.07"
+  ],
+  [
+    "Ярославская область",
+    "69.25",
+    "29.65"
+  ],
+  [
+    "Республика Карелия",
+    "77.43",
+    "36.52"
+  ],
+  [
+    "Республика Коми",
+    "69.91",
+    "40.13"
+  ],
+  [
+    "Ненецкий автономный округ",
+    "77.57",
+    ""
+  ],
+  [
+    "Архангельская область",
+    "73.57",
+    ""
+  ],
+  [
+    "Вологодская область",
+    "74.10",
+    "35.71"
+  ],
+  [
+    "Калининградская область",
+    "76.33",
+    "39.99"
+  ],
+  [
+    "Ленинградская область",
+    "77.12",
+    "32.29"
+  ],
+  [
+    "Мурманская область",
+    "75.74",
+    ""
+  ],
+  [
+    "Новгородская область",
+    "70.47",
+    "33.94"
+  ],
+  [
+    "Псковская область",
+    "71.10",
+    ""
+  ],
+  [
+    "Санкт-Петербург",
+    "72.72",
+    "38.76"
+  ],
+  [
+    "Республика Адыгея",
+    "75.91",
+    "30.90"
+  ],
+  [
+    "Республика Калмыкия",
+    "101.71",
+    "31.20"
+  ],
+  [
+    "Республика Крым",
+    "122.10",
+    "32.29"
+  ],
+  [
+    "Краснодарский край",
+    "81.69",
+    "30.73"
+  ],
+  [
+    "Астраханская область",
+    "84.23",
+    "25.85"
+  ],
+  [
+    "Волгоградская область",
+    "75.00",
+    "30.20"
+  ],
+  [
+    "Ростовская область",
+    "82.12",
+    "27.86"
+  ],
+  [
+    "Севастополь",
+    "119.87",
+    "34.83"
+  ],
+  [
+    "Республика Дагестан",
+    "118.70",
+    "20.98"
+  ],
+  [
+    "Республика Ингушетия",
+    "92.83",
+    "22.50"
+  ],
+  [
+    "Кабардино-Балкарская Республика",
+    "91.17",
+    "29.95"
+  ],
+  [
+    "Карачаево-Черкесская Республика",
+    "74.00",
+    "26.36"
+  ],
+  [
+    "Республика Северная Осетия — Алания",
+    "87.38",
+    "24.00"
+  ],
+  [
+    "Чеченская Республика",
+    "100.75",
+    "20.00"
+  ],
+  [
+    "Ставропольский край",
+    "81.69",
+    "29.02"
+  ],
+  [
+    "Республика Башкортостан",
+    "69.78",
+    "30.12"
+  ],
+  [
+    "Республика Марий Эл",
+    "71.61",
+    ""
+  ],
+  [
+    "Республика Мордовия",
+    "78.89",
+    "31.18"
+  ],
+  [
+    "Республика Татарстан",
+    "74.52",
+    "32.17"
+  ],
+  [
+    "Удмуртская Республика",
+    "70.86",
+    "26.72"
+  ],
+  [
+    "Чувашская Республика — Чувашия",
+    "74.29",
+    "28.99"
+  ],
+  [
+    "Пермский край",
+    "77.23",
+    "27.46"
+  ],
+  [
+    "Кировская область",
+    "87.52",
+    "32.16"
+  ],
+  [
+    "Нижегородская область",
+    "76.64",
+    "31.86"
+  ],
+  [
+    "Оренбургская область",
+    "70.58",
+    "31.23"
+  ],
+  [
+    "Пензенская область",
+    "71.59",
+    "25.74"
+  ],
+  [
+    "Самарская область",
+    "79.57",
+    "33.14"
+  ],
+  [
+    "Саратовская область",
+    "81.72",
+    "25.26"
+  ],
+  [
+    "Ульяновская область",
+    "74.52",
+    "26.07"
+  ],
+  [
+    "Курганская область",
+    "68.94",
+    "23.54"
+  ],
+  [
+    "Свердловская область",
+    "72.85",
+    "32.21"
+  ],
+  [
+    "Ханты-Мансийский автономный округ — Югра",
+    "85.14",
+    "34.50"
+  ],
+  [
+    "Ямало-Ненецкий автономный округ",
+    "83.55",
+    "36.80"
+  ],
+  [
+    "Тюменская область",
+    "87.63",
+    "31.36"
+  ],
+  [
+    "Челябинская область",
+    "71.00",
+    "31.45"
+  ],
+  [
+    "Республика Алтай",
+    "91.36",
+    "34.75"
+  ],
+  [
+    "Республика Тыва",
+    "107.47",
+    ""
+  ],
+  [
+    "Республика Хакасия",
+    "76.61",
+    ""
+  ],
+  [
+    "Алтайский край",
+    "74.71",
+    "33.30"
+  ],
+  [
+    "Красноярский край",
+    "82.23",
+    ""
+  ],
+  [
+    "Иркутская область",
+    "71.87",
+    ""
+  ],
+  [
+    "Кемеровская область — Кузбасс",
+    "70.83",
+    "33.38"
+  ],
+  [
+    "Новосибирская область",
+    "77.66",
+    "32.74"
+  ],
+  [
+    "Омская область",
+    "68.70",
+    "33.03"
+  ],
+  [
+    "Томская область",
+    "71.88",
+    "33.22"
+  ],
+  [
+    "Республика Бурятия",
+    "72.64",
+    ""
+  ],
+  [
+    "Республика Саха (Якутия)",
+    "101.73",
+    "32.44"
+  ],
+  [
+    "Забайкальский край",
+    "88.87",
+    ""
+  ],
+  [
+    "Камчатский край",
+    "89.61",
+    ""
+  ],
+  [
+    "Приморский край",
+    "86.43",
+    ""
+  ],
+  [
+    "Хабаровский край",
+    "77.08",
+    ""
+  ],
+  [
+    "Амурская область",
+    "82.90",
+    ""
+  ],
+  [
+    "Магаданская область",
+    "96.48",
+    ""
+  ],
+  [
+    "Сахалинская область",
+    "90.76",
+    "36.50"
+  ],
+  [
+    "Еврейская автономная область",
+    "85.09",
+    ""
+  ],
+  [
+    "Чукотский автономный округ",
+    "79.00",
+    ""
+  ],
+  [
+    "Другой регион",
+    "",
+    ""
+  ]
+];
+const $=id=>document.getElementById(id), fmt=(n,d=0)=>n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}), money=(n,d=0)=>fmt(n,d)+' ₽', num=id=>{let e=$(id);return e.value!==''&&e.validity.valid&&Number.isFinite(e.valueAsNumber)?e.valueAsNumber:null};
+const originNames={eu:'Европа: серийная модель / историческая',ru_factory:'Россия: серийная/партнёрская модель',ru_retro:'Россия: пример установки ГБО',custom:'Ручной ввод'};
+let tg=window.Telegram?.WebApp;try{tg?.ready();tg?.expand();tg?.setHeaderColor('#101e2a');tg?.setBackgroundColor('#0b141d')}catch(e){};
+let selected=null,priceMode='oct',lastText=''; const ids=Array.from(document.querySelectorAll('input,select')).map(x=>x.id).filter(Boolean);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fillModels(prefer,load=true){let q=$('search').value.toLowerCase().trim().replace(/ё/g,'е').replace(/š/g,'s');let list=CATALOG.filter(r=>($('cat').value==='all'||r.cat===$('cat').value||r.origin==='custom')&&($('origin').value==='all'||r.origin===$('origin').value)&&r.name.toLowerCase().replace(/ё/g,'е').replace(/š/g,'s').includes(q));$('model').replaceChildren();for(let r of list)$('model').add(new Option(r.name,r.id));$('count').textContent='('+list.length+')';if(list.some(r=>r.id===prefer))$('model').value=prefer;if(load)loadModel();}
+function loadModel(){selected=CATALOG.find(r=>r.id===$('model').value)||null; $('customBox').hidden=selected?.origin!=='custom';$('modelNote').textContent=selected?originNames[selected.origin]+' · '+selected.note:'Нет совпадений. Измените фильтр.';$('modelSource').hidden=!selected||selected.origin==='custom';if(selected)$('modelSource').href=selected.source;$('cons').value=selected?.cons??'';$('unit').value=selected?.unit||'kg';$('backupFuel').value=selected?.fuel||'95';$('backup').value=0;$('retroCost').value='';let van=selected?.cat==='van';$('bGaz').checked=van;$('bTsi').checked=$('bEtsi').checked=$('bEv').checked=!van;$('bTgi').checked=!van&&selected?.id!=='m1';update();}
+function loadRegion(){let r=REGIONS.find(r=>r[0]===$('region').value)||REGIONS[0];$('gas').value=r[2];$('p95').value=r[1];$('p92').value=['Москва','Московская область'].includes(r[0])?71.39:'';$('home').value=r[0]==='Москва'?8.9:r[0]==='Московская область'?9.32:'';priceMode='oct';regionNotes();}
+function regionNotes(){let m=$('region').value==='Москва',mo=$('region').value==='Московская область';$('dataNote').textContent=(priceMode==='edited'?'Цены изменены вручную.':priceMode==='article'?'Цены АИ-95 из статьи клуба; КПГ — октябрь 2026.':'КПГ и АИ-95: данные версии 1.0, октябрь 2026.')+((m||mo)?' АИ-92: 71,39 ₽ — совместный показатель Москвы и МО, МТА 14.12.2026 (если не изменён).':' АИ-92 и бытовой тариф введите вручную.');$('article').hidden=!(m||mo);$('tariffButtons').replaceChildren();for(let [n,v] of m?[['Дома',8.90],['Ночь',4.85]]:mo?[['Город',9.32],['Ночь',5.15],['Село',7.46],['Село ночь',4.12]]:[]){let b=document.createElement('button');b.textContent=n+' '+fmt(v,2);b.onclick=()=>{$('home').value=v;update()};$('tariffButtons').append(b)}}
+function mul(a,b){return a===null||b===null?null:a*b}
+function update(){let km=num('km'),years=num('years'),gas=num('gas'),p95=num('p95'),p92=num('p92'),den=num('density'),cons=num('cons'),backup=num('backup'),bp=$('backupFuel').value==='92'?p92:p95,h=num('home'),p=num('public'),sh=Number($('share').value)/100;let tarif=(sh>0&&h===null)||(sh<1&&p===null)?null:(h||0)*sh+(p||0)*(1-sh);let m3=cons===null?null:$('unit').value==='m3'?cons:den===null||den<=0?null:cons/den;let cng=!selected||m3===null||gas===null||backup===null||(backup>0&&bp===null)?null:m3*gas+backup*(bp||0);let name=selected?.origin==='custom'?$('customName').value.trim()||'Свой автомобиль':selected?.name||'Выбранный автомобиль';let rows=[{name,c:cng,color:'#50e5d2',type:'КПГ'}];let list=[['bTgi','Golf VIII TGI',den>0?mul(num('tgi')===null?null:num('tgi')/den,gas):null,'#49c2a4','КПГ'],['bTsi','Golf VIII TSI',mul(num('tsi'),p95),'#ff847c','АИ-95'],['bEtsi','Golf VIII eTSI',mul(num('etsi'),p95),'#ffc46a','АИ-95 · 48 В'],['bEv','Volkswagen ID.3',mul(num('ev'),tarif),'#88afff','Электро'],['bGaz','ГАЗель NEXT 3,5 т',mul(num('gazelle'),p92),'#d3b1ff','АИ-92']];for(let [id,name,c,color,type] of list)if($(id).checked)rows.push({name,c,color,type});let valid=rows.filter(r=>r.c!==null).sort((a,b)=>a.c-b.c),max=Math.max(1,...valid.map(r=>r.c));$('shareLabel').textContent=fmt(sh*100)+'%';$('avg').textContent=tarif===null?'Заполните тариф зарядки.':'Средний тариф: '+money(tarif,2)+'/кВт·ч';$('modelWarn').hidden=!!selected&&cons!==null;$('modelWarn').textContent='Для этой модели введите фактический расход КПГ.';$('classWarn').hidden=!(selected?.cat==='van'?['bTgi','bTsi','bEtsi','bEv'].some(id=>$(id).checked):$('bGaz').checked);$('winner').textContent=valid.length?valid[0].name:'Нет данных для расчёта';$('winnerNote').textContent=valid.length?(valid.length===rows.length?'Минимальная стоимость':'Минимум среди рассчитанных')+': '+money(valid[0].c,2)+' / 100 км':'';$('results').innerHTML=rows.map(r=>`<div class="result"><div class="line"><div><b>${esc(r.name)}</b><div class="small">${r.type}</div></div><div class="price">${r.c===null?'—':money(r.c,2)}</div></div><div class="bar"><i style="width:${r.c===null?0:r.c/max*100}%;background:${r.color}"></i></div><div class="nums"><span>100 км</span><span>Год: ${r.c===null||km===null?'—':money(r.c*km/100)}</span><span>За ${years===null?'—':fmt(years,years%1?1:0)} г.: ${r.c===null||km===null||years===null?'—':money(r.c*km*years/100)}</span></div></div>`).join('');let missing=rows.filter(r=>r.c===null).map(r=>r.name);$('warn').hidden=!missing.length&&km!==null&&years!==null;$('warn').textContent=(missing.length?'Нет данных: '+missing.join(', ')+'. ':'')+(km===null||years===null?'Проверьте пробег и срок.':'');let deltas=rows.slice(1).map(r=>({...r,delta:cng===null||r.c===null?null:r.c-cng}));$('savings').innerHTML=deltas.length?deltas.map(r=>`<div class="result"><div class="line"><span>${esc(r.name)}</span><b>${r.delta===null||km===null||years===null?'—':(r.delta>=0?'+':'−')+money(Math.abs(r.delta*km*years/100))}</b></div><div class="small">${r.delta===null?'Нет данных':(r.delta>=0?'КПГ дешевле':'КПГ дороже')+' на '+money(Math.abs(r.delta),2)+'/100 км'+(r.c>0?' · '+fmt(Math.abs(r.delta/r.c*100),1)+'%':'')+(km!==null?' · '+money(Math.abs(r.delta*km/100))+'/год':'')}</div></div>`).join(''):'Выберите эталон.';let ev=num('ev');$('threshold').textContent=cng!==null&&ev>0?'Равенство с ID.3: '+money(cng/ev,2)+'/кВт·ч (выше — КПГ дешевле).':'';let cost=num('retroCost');$('payback').textContent=cost!==null?deltas.filter(r=>r.type.startsWith('АИ')).map(r=>r.name+': '+(r.delta>0?fmt(cost/r.delta*100)+' км до простой окупаемости ГБО':'окупаемость по энергии не рассчитана')).join(' · '):'';lastText='МЕТАНУТЫЕ | CNG CLUB\n'+$('region').value+' · '+(km===null?'—':fmt(km))+' км/год · '+(years??'—')+' лет\nКПГ: '+(cons??'—')+' '+$('unit').selectedOptions[0].text+' / 100 км; источник: '+(selected?.note||'нет')+'\nЦены: КПГ '+(gas??'—')+' ₽/м³, АИ-95 '+(p95??'—')+', АИ-92 '+(p92??'—')+', зарядка '+(tarif===null?'—':fmt(tarif,2))+' ₽/кВт·ч\n'+rows.map(r=>r.name+': '+(r.c===null?'нет данных':money(r.c,2)+'/100 км'+(km!==null?' · '+money(r.c*km/100)+'/год':'')+(km!==null&&years!==null?' · '+money(r.c*km*years/100)+' за срок':''))).join('\n')+'\n'+$('threshold').textContent+'\nТолько расходы на энергию.\nhttps://t.me/metanutye_cng';try{localStorage.setItem('metanutyeV2',JSON.stringify({priceMode,values:Object.fromEntries(ids.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]))}))}catch(e){}}
+for(let r of [REGIONS[0],REGIONS[1],...REGIONS.slice(2,-1).sort((a,b)=>a[0].localeCompare(b[0],'ru')),REGIONS.at(-1)])$('region').add(new Option(r[0],r[0]));$('region').onchange=()=>{loadRegion();update()};for(let id of ['cat','origin','search'])$(id).addEventListener('input',()=>fillModels($('model').value));$('model').onchange=loadModel;$('article').onclick=()=>{$('p95').value=$('region').value==='Москва'?78.27:76.82;priceMode='article';regionNotes();update()};$('gazMode').onchange=()=>{if($('gazMode').value!=='manual')$('gazelle').value=$('gazMode').value;update()};for(let id of ids.filter(i=>!['cat','origin','search','model','region','gazMode'].includes(i)))$(id).addEventListener('input',()=>{if(['gas','p95','p92','home'].includes(id)){priceMode='edited';regionNotes()}if(id==='gazelle')$('gazMode').value='manual';update()});function fallback(){let t=$('shareText');t.hidden=false;t.value=lastText;t.focus();t.select();$('status').textContent='Скопируйте выделенный текст.'} $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);$('status').textContent='Расчёт скопирован.'}catch(e){fallback()}};$('shareBtn').onclick=()=>{let url='https://t.me/share/url?url='+encodeURIComponent('https://t.me/metanutye_cng')+'&text='+encodeURIComponent(lastText.replace(/\nhttps:\/\/t.me\/metanutye_cng$/,''));try{if(tg?.initData&&tg.openTelegramLink)tg.openTelegramLink(url);else window.open(url,'_blank','noopener')}catch(e){fallback()}};$('reset').onclick=()=>{try{localStorage.removeItem('metanutyeV2')}catch(e){}location.reload()};let saved;try{saved=JSON.parse(localStorage.getItem('metanutyeV2'))}catch(e){}loadRegion();fillModels('m1');if(saved?.values){for(let id of ['cat','origin','search'])if(saved.values[id]!==undefined)$(id).value=saved.values[id];fillModels(saved.values.model);for(let id of ids.filter(x=>!['cat','origin','search','model'].includes(x))){if(saved.values[id]!==undefined){if($(id).type==='checkbox')$(id).checked=saved.values[id];else $(id).value=saved.values[id]}}priceMode=saved.priceMode||'edited';regionNotes()}update();
+</script></body></html>
