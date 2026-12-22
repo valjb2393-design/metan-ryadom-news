@@ -1,0 +1,157 @@
+name: Publish Android mobile download
+run-name: Publish Android mobile ${{ inputs.upload_ref }} ${{ inputs.request_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      upload_ref:
+        description: Temporary branch containing the signed APK and manifests
+        required: true
+        type: string
+      request_id:
+        description: Unique dispatch identifier (32 lowercase hex digits)
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: publish-android
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      UPLOAD_REF: ${{ inputs.upload_ref }}
+      REQUEST_ID: ${{ inputs.request_id }}
+    steps:
+      - name: Validate the dispatch before checkout
+        shell: bash
+        run: |
+          [[ "$GITHUB_REPOSITORY" == valjb2393-design/metan-ryadom-news ]]
+          [[ "$GITHUB_REF" == refs/heads/main ]]
+          [[ "$UPLOAD_REF" =~ ^app-upload-android-v[0-9]+\.[0-9]+\.[0-9]+-[0-9a-f]{8}$ ]]
+          [[ "$REQUEST_ID" =~ ^[0-9a-f]{32}$ ]]
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/${{ inputs.upload_ref }}
+          path: package
+          persist-credentials: false
+      - name: Verify the Android package and update manifest
+        shell: bash
+        run: |
+          python3 -I - <<'PYTHON'
+          import hashlib, json, os, re, subprocess
+          from pathlib import Path
+
+          def require(ok, message):
+              if not ok:
+                  raise ValueError(message)
+
+          root = Path("package/distribution")
+          apk = root / "metan-ryadom.apk"
+          release = root / "release.json"
+          update = root / "app-update.json"
+          require(not root.is_symlink() and all(p.is_file() and not p.is_symlink()
+                  for p in (apk, release, update)), "Invalid distribution paths")
+          cert = "2a23c0c09022f9261e2234095e62b41a51f6e9d7bb8ee69195301a80c358f632"
+          m = json.loads(release.read_bytes())
+          name, code = m["version"], m["version_code"]
+          require(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", name)
+                  and tuple(map(int, name.split("."))) >= (0, 15, 0), "Invalid mobile version")
+          require(type(code) is int and 24 < code <= 2100000000, "Invalid versionCode")
+          size = apk.stat().st_size
+          sha = hashlib.sha256(apk.read_bytes()).hexdigest()
+          require(os.environ["UPLOAD_REF"] == f"app-upload-android-v{name}-{sha[:8]}", "Wrong branch")
+          expected = dict(version=name, version_code=code, bytes=size, sha256=sha, signature_sha256=cert)
+          public = dict(schema_version=1, version=name, version_code=code, apk_filename=apk.name,
+                        sha256=sha, size=size)
+          for path, payload in ((release, expected), (update, public)):
+              require(path.read_bytes() == (json.dumps(payload, indent=2) + "\n").encode(),
+                      f"File contents differ from verified metadata: {path.name}")
+
+          sdk = Path(os.environ["ANDROID_HOME"]) / "build-tools"
+          versions = sorted((p for p in sdk.iterdir() if re.fullmatch(r"\d+\.\d+\.\d+", p.name)),
+                            key=lambda p: tuple(map(int, p.name.split("."))), reverse=True)
+          tools = next(p for p in versions if all((p / t).is_file() for t in ("apksigner", "aapt2", "zipalign")))
+          def run(tool, *args):
+              return subprocess.check_output([tools / tool, *args, apk], text=True)
+
+          sig = run("apksigner", "verify", "--verbose", "--print-certs").splitlines()
+          require("Number of signers: 1" in sig and
+                  "Verified using v2 scheme (APK Signature Scheme v2): true" in sig and
+                  f"Signer #1 certificate SHA-256 digest: {cert}" in sig, "Wrong mobile signing identity")
+          run("zipalign", "-c", "-P", "16", "4")
+          info = run("aapt2", "dump", "badging")
+          require(info.startswith(f"package: name='ru.metanryadom.mobile' versionCode='{code}' versionName='{name}'")
+                  and "application-label:'Метан рядом'" in info.splitlines()
+                  and re.search(r"^(?:minSdkVersion|sdkVersion):'24'$", info, re.M)
+                  and "application-debuggable" not in info.splitlines(), "Unexpected Android package")
+          print(f"Verified ru.metanryadom.mobile {name}+{code}, {size} bytes, SHA-256 {sha}")
+          PYTHON
+      - name: Upload to a draft, verify both assets and publish
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            const crypto = require('crypto');
+            const m = JSON.parse(fs.readFileSync('package/distribution/release.json', 'utf8'));
+            const tag = 'android-v' + m.version;
+            const name = 'Метан рядом — Android ' + m.version;
+            const scope = {...context.repo};
+            const releases = await github.paginate(github.rest.repos.listReleases, scope);
+            const version = t => t.replace(/^(?:android-)?v/, '').split('.').map(Number);
+            const newer = (a,b) => a.some((x,i) => x > b[i] && a.slice(0,i).every((v,j) => v === b[j]));
+            for (const r of releases) {
+              if (r.draft || r.prerelease || !/^(?:android-)?v\d+\.\d+\.\d+$/.test(r.tag_name)) continue;
+              if (!newer(version(tag), version(r.tag_name))) throw new Error('Version must increase');
+              const previousCode = /^versionCode:[ \t]*(\d+)\s*$/m.exec(r.body || '');
+              if (!previousCode || m.version_code <= Number(previousCode[1])) throw new Error('Android versionCode must increase');
+            }
+            const existingTag = await github.rest.git.getRef({...scope,ref:'tags/'+tag})
+              .catch(e => { if (e.status !== 404) throw e; return null; });
+            if (existingTag) throw new Error('Release tag already exists');
+            let release = releases.find(r => r.tag_name === tag);
+            if (!release) release = (await github.rest.repos.createRelease({
+              ...scope, tag_name:tag, target_commitish:'main', name, draft:true
+            })).data;
+            if (!release.draft || release.assets.length || release.target_commitish !== 'main')
+              throw new Error('Inspect the existing release. Assets are never overwritten.');
+            const uploaded = [];
+            for (const [filename, mime] of [['metan-ryadom.apk','application/vnd.android.package-archive'],['app-update.json','application/json']]) {
+              const data = fs.readFileSync('package/distribution/'+filename);
+              const digest = 'sha256:'+crypto.createHash('sha256').update(data).digest('hex');
+              const asset = (await github.rest.repos.uploadReleaseAsset({
+                ...scope, release_id:release.id, name:filename, data,
+                headers:{'content-type':mime,'content-length':data.length}
+              })).data;
+              const check = (await github.rest.repos.getReleaseAsset({...scope, asset_id:asset.id})).data;
+              if (check.name !== filename || check.size !== data.length || check.state !== 'uploaded' || check.digest !== digest)
+                throw new Error('Uploaded asset verification failed for '+filename);
+              uploaded.push({name:filename,digest});
+            }
+            const matches = r => r.assets.length === uploaded.length && uploaded.every(expected =>
+              r.assets.some(a => a.name === expected.name && a.digest === expected.digest && a.state === 'uploaded'));
+            const draft = (await github.rest.repos.getRelease({...scope, release_id:release.id})).data;
+            if (!draft.draft || draft.tag_name !== tag || !matches(draft)) throw new Error('Draft changed during upload');
+            const link = 'https://github.com/'+scope.owner+'/'+scope.repo+'/releases/latest/download/metan-ryadom.apk';
+            const body = [
+              'Метан рядом для Android 7.0 и новее. Версия '+m.version+' ('+m.version_code+').',
+              '[Скачать последнюю версию APK]('+link+')',
+              ...(m.version === '0.15.0' ? [
+                'В этом выпуске можно выбрать светлую или тёмную тему, передать маршрут с остановками в 2ГИС и Яндекс Карты, выбрать автомобиль и оценить расход метана в кг и м³. '+
+                'При смене финиша приложение сбрасывает заправки предыдущего маршрута. Поля старта и финиша можно очистить одним нажатием.'
+              ] : []),
+              'При переходе с 0.14.2 или более ранней версии скачайте и установите APK вручную один раз. '+
+              'Новая версия устанавливается отдельным приложением. Избранное и настройки остаются в старом приложении. '+
+              'Сохраните нужные данные перед его удалением.',
+              'После установки 0.15.0 приложение само проверяет наличие новых версий при запуске. Вы выбираете, когда скачать обновление, и подтверждаете установку в Android.',
+              'SHA-256: '+m.sha256+'\nversionCode: '+m.version_code,
+              'Club CNG · [Метанутые | CNG Club](https://t.me/metanutye_cng)'
+            ].join('\n\n');
+            await github.rest.repos.updateRelease({
+              ...scope, release_id:release.id, draft:false, prerelease:false, make_latest:'true', name, body
+            });
+            const latest = (await github.rest.repos.getLatestRelease(scope)).data;
+            if (latest.id !== release.id || latest.tag_name !== tag || latest.draft || latest.prerelease || !matches(latest))
+              throw new Error('Latest release verification failed');
+            await core.summary.addHeading('Android download published').addLink('Постоянная ссылка',link).addRaw('\nSHA-256: '+m.sha256).write();
