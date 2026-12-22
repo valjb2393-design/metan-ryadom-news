@@ -72,16 +72,20 @@ jobs:
           sdk = Path(os.environ["ANDROID_HOME"]) / "build-tools"
           versions = sorted((p for p in sdk.iterdir() if re.fullmatch(r"\d+\.\d+\.\d+", p.name)),
                             key=lambda p: tuple(map(int, p.name.split("."))), reverse=True)
+          # Match the local verifier and signer when the same SDK is available.
+          versions.sort(key=lambda p: p.name != "36.0.0")
           tools = next(p for p in versions if all((p / t).is_file() for t in ("apksigner", "aapt2", "zipalign")))
           def run(tool, *args):
               return subprocess.check_output([tools / tool, *args, apk], text=True)
 
           sig = run("apksigner", "verify", "--verbose", "--print-certs").splitlines()
+          print("Build Tools", tools.name, *sig, sep="\n")
           require("Number of signers: 1" in sig and
                   "Verified using v2 scheme (APK Signature Scheme v2): true" in sig and
                   f"Signer #1 certificate SHA-256 digest: {cert}" in sig, "Wrong mobile signing identity")
           run("zipalign", "-c", "-P", "16", "4")
           info = run("aapt2", "dump", "badging")
+          print(*info.splitlines()[:12], sep="\n")
           require(info.startswith(f"package: name='ru.metanryadom.mobile' versionCode='{code}' versionName='{name}'")
                   and "application-label:'Метан рядом'" in info.splitlines()
                   and re.search(r"^(?:minSdkVersion|sdkVersion):'24'$", info, re.M)
